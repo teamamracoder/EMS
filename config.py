@@ -3,11 +3,11 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-# Load the environment (e.g., dev, prod, test, uat)
+# Load the environment (e.g., loc, dev, prod, test, uat)
 ENV: str = os.getenv("ENV", "dev").lower()
 
 # Define a prefix based on the environment
-ENV_PREFIX = ENV.upper()  # e.g., 'DEV', 'PROD', 'TEST', 'UAT'
+ENV_PREFIX = ENV.upper()  # e.g., 'LOC', 'DEV', 'PROD', 'TEST', 'UAT'
 
 # Helper to fetch environment-specific values
 def get_env_var(key: str, default=None):
