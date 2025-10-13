@@ -18,3 +18,12 @@ class AuthenticationLevel(IntEnum):
     BEARER_TOKEN = 2
     OAUTH2 = 3
     API_KEY = 4
+
+class UserStatus(StrEnum):
+    """Represents a user's activity status"""
+    ONLINE = "online"
+    OFFLINE = "offline"
+    AWAY = "away"
+    BRB = "brb"
+    DND = "dnd"
+    BUSY = "busy"

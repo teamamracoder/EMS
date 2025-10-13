@@ -1,0 +1,85 @@
+{% extends "admin_layout.html" %}
+{% block title %}User Activities{% endblock %}
+
+{% block content %}
+<h4 class="manage-heading">USER ACTIVITIES</h4>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col">
+        <input type="text" class="form-control" name="search" value="{{ search or '' }}" placeholder="Search message...">
+    </div>
+    <div class="col">
+        <button class="btn btn-secondary" type="submit">Filter</button>
+    </div>
+</form>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>
+                <a href="?sort_field=user_id&sort_order={% if sort_field=='user_id' and sort_order==-1 %}1{% else %}-1{% endif %}{% if search %}&search={{ search }}{% endif %}">
+                    User ID
+                </a>
+            </th>
+            <th>
+                <a href="?sort_field=status&sort_order={% if sort_field=='status' and sort_order==-1 %}1{% else %}-1{% endif %}{% if search %}&search={{ search }}{% endif %}">
+                    Status
+                </a>
+            </th>
+            <th>Message</th>
+            <th>Created</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for act in activities %}
+        <tr>
+            <td>{{ act.user_id }}</td>
+            <td>
+                {% if act.status == 'online' %}
+                <span class="badge bg-success">{{ act.status|capitalize }}</span>
+                {% else %}
+                <span class="badge bg-secondary">{{ act.status|capitalize }}</span>
+                {% endif %}
+            </td>
+            <td>{{ act.message or '-' }}</td>
+            <td>{{ act.created_at.strftime("%Y-%m-%d %H:%M") }}</td>
+            <td>
+                <a href="/admin/activities/{{ act.id }}/edit" class="btn btn-sm btn-info">Edit</a>
+                <!-- 🔁 Toggle Online/Offline -->
+                <form method="post" action="/admin/activities/{{ act.id }}/toggle" style="display:inline;">
+                    <button type="submit" class="btn btn-sm {% if act.status == 'online' %}btn-warning{% else %}btn-success{% endif %}">
+                        {% if act.status == 'online' %}Set Offline{% else %}Set Online{% endif %}
+                    </button>
+                </form>
+                <form method="post" action="/admin/activities/{{ act.id }}/delete" style="display:inline;">
+                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete this activity?');">
+                        Delete
+                    </button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div class="row">
+    <div class="col-3">
+        <a href="/admin/activities/create" class="btn btn-primary mb-3">Add Activity</a>
+    </div>
+    <div class="col-9">
+        {% if pagination %}
+        <nav>
+            <ul class="pagination float-end">
+                {% for page_num in range(1, pagination.total_pages + 1) %}
+                <li class="page-item {% if page_num == pagination.current_page %}active{% endif %}">
+                    <a class="page-link" href="?page={{ page_num }}{% if search %}&search={{ search }}{% endif %}">{{ page_num }}</a>
+                </li>
+                {% endfor %}
+            </ul>
+        </nav>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}
