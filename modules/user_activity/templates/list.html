@@ -21,13 +21,13 @@
                     User ID
                 </a>
             </th>
+            <th>Message</th>
             <th>
                 <a href="?sort_field=status&sort_order={% if sort_field=='status' and sort_order==-1 %}1{% else %}-1{% endif %}{% if search %}&search={{ search }}{% endif %}">
                     Status
                 </a>
             </th>
-            <th>Message</th>
-            <th>Created</th>
+            <!-- <th>Created</th> -->
             <th>Actions</th>
         </tr>
     </thead>
@@ -35,6 +35,7 @@
         {% for act in activities %}
         <tr>
             <td>{{ act.user_id }}</td>
+            <td>{{ act.message or '-' }}</td>
             <td>
                 {% if act.status == 'online' %}
                 <span class="badge bg-success">{{ act.status|capitalize }}</span>
@@ -42,8 +43,7 @@
                 <span class="badge bg-secondary">{{ act.status|capitalize }}</span>
                 {% endif %}
             </td>
-            <td>{{ act.message or '-' }}</td>
-            <td>{{ act.created_at.strftime("%Y-%m-%d %H:%M") }}</td>
+            <!-- <td>{{ act.created_at.strftime("%Y-%m-%d %H:%M") }}</td> -->
             <td>
                 <a href="/admin/activities/{{ act.id }}/edit" class="btn btn-sm btn-info">Edit</a>
                 <!-- 🔁 Toggle Online/Offline -->
