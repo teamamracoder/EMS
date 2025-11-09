@@ -1,0 +1,36 @@
+{% extends "admin_layout.html" %}
+{% block title %}{{ "Edit" if activity else "Create" }} Activity{% endblock %}
+
+{% block content %}
+<h4 class="manage-heading">{{ "Edit" if activity else "Create" }} User Activity</h4>
+<form method="post" action="{% if activity %}/admin/activities/{{ activity.id }}/edit{% else %}/admin/activities/create{% endif %}">
+
+  <div class="mb-3">
+    <label>User ID</label>
+    {% if activity %}
+    <input type="text" name="user_id" class="form-control" value="{{ activity.user_id }}" readonly>
+    {% else %}
+    <input type="text" name="user_id" class="form-control" required>
+    {% endif %}
+  </div>
+
+  <div class="mb-3">
+    <label>Status</label>
+    <select name="status" class="form-control">
+      {% for s in statuses %}
+      <option value="{{ s.value }}" {% if activity and activity.status == s %}selected{% endif %}>
+        {{ s.value|capitalize }}
+      </option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label>Message</label>
+    <textarea name="message" class="form-control">{{ activity.message if activity else '' }}</textarea>
+  </div>
+  <button class="btn btn-success">Save</button>
+  <a href="/admin/activities" class="btn btn-secondary">Cancel</a>
+</form>
+
+{% endblock %}
